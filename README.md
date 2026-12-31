@@ -3,6 +3,7 @@
 **Turn your AI assistant into a visual OneSignal Command Center.**
 
 Compose Push, Email, SMS, and In-App campaigns with live device previews, estimate audience reach before you hit send, build segments visually, inspect automation Journeys, and diagnose email deliverability—all from an interactive dashboard right inside your AI workspace instead of walls of raw JSON.
+It combines **104 typed MCP tools**, **4 built-in Agent Skills**, **9 guided prompts**, and a **9-tab interactive Studio UI**—letting AI assistants and engineers compose campaigns, preview messages on virtual device frames, inspect Journey DAGs, monitor email deliverability, and manage multi-app credentials safely without exposing API keys to model context.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](package.json)
