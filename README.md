@@ -1,26 +1,14 @@
-# OneSignal Studio — MCP App
+# OneSignal Studio
 
-**OneSignal Studio** is a production-ready **Model Context Protocol (MCP v2 `2026-07-28`) server and interactive SEP-1865 MCP App** for [OneSignal](https://onesignal.com/), built in **TypeScript**, **React 19**, and the official **`@onesignal/node-onesignal` v5.23 SDK**.
+**Turn your AI assistant into a visual OneSignal Command Center.**
 
-It combines **104 typed MCP tools**, **4 built-in Agent Skills**, **9 guided prompts**, and a **9-tab interactive Studio UI**—letting AI assistants and engineers compose campaigns, preview messages on virtual device frames, inspect Journey DAGs, monitor email deliverability, and manage multi-app credentials safely without exposing API keys to model context.
+Compose Push, Email, SMS, and In-App campaigns with live device previews, estimate audience reach before you hit send, build segments visually, inspect automation Journeys, and diagnose email deliverability—all from an interactive dashboard right inside your AI workspace instead of walls of raw JSON.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](package.json)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)](https://modelcontextprotocol.io/specification/2026-07-28)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933.svg)](https://nodejs.org/)
 [![Tools](https://img.shields.io/badge/tools-104-green.svg)](#complete-tools-reference-104-tools)
-
----
-
-## Why OneSignal Studio?
-
-Most MCP integrations only return raw JSON in chat. **OneSignal Studio** pairs a stateless, schema-validated MCP v2 server with a self-contained React UI (`ui://onesignal/studio.html`) that renders natively across MCP hosts:
-
-- **Inline in Chat** — Contextual previews when estimating audiences, inspecting messages, or viewing Journeys.
-- **Side Pane (`aux_pane`) & Left Sidebar (`global`)** — Full workspace dashboard inside Antigravity and compatible MCP Apps hosts.
-- **Portable Standalone Browser (`127.0.0.1`)** — Automatic fullscreen/pop-out fallback via single-use opaque handoff tokens.
-
-### Studio UI at a Glance (9 Interactive Tabs)
 
 ![OneSignal Studio — Multi-Channel Composer & Live Device Preview](docs/screenshots/composer.png)
 
@@ -31,21 +19,35 @@ Most MCP integrations only return raw JSON in chat. **OneSignal Studio** pairs a
 
 </details>
 
+---
+
+## What Makes It Different?
+
+- **Visual UI, Not Just Raw JSON** — Opens an interactive 9-tab React app inline in chat, in your IDE's side pane, full-screen, or in a local browser window.
+- **Draft & Preview Before Sending** — Test Push, Email, and SMS copy on live preview frames, generate variants from 6 built-in copywriting playbooks, save reusable drafts, and check exact recipient counts before broadcasting.
+- **Safe by Design** — Broad segment sends, deletions, and API key rotations require explicit confirmation. Your API keys live in a local server vault (or `.env`) and are **never** sent to the AI model.
+- **Multi-App Ready** — Switch between staging, production, and client apps in one click without restarting your server.
+- **Full OneSignal Platform Coverage** — Covers Push, Email, SMS, In-App Messages, Journeys, Segments, Templates, Users & Subscriptions, iOS Live Activities, Email Reputation & ISP Metrics, Webhooks, CSV Exports, and Org Audit Logs.
+
+### Inside the Studio (9 Tabs)
+
 | Tab | What You Can Do |
 | :--- | :--- |
 | **Overview** | Switch active OneSignal apps, check connection health, and review recent sends, segments, Journeys, and export jobs. |
 | **Composer** | Draft Push, Email, and SMS campaigns with live device previews, 6 copywriting playbooks, saved drafts, and pre-flight recipient estimation. |
 | **Messages** | Inspect delivery/click breakdowns, view recipient history, and cancel scheduled notifications. |
-| **Audience** | Build visual `FilterExpression` segments and look up OneSignal User v2 profiles and identities. |
+| **Audience** | Build visual segment filter rules and look up user profiles, aliases, and subscriptions. |
 | **Templates & IAM** | Browse message templates and pause, resume, or inspect In-App Messages. |
-| **Journeys** | Visualize automation Journey node/edge DAGs, inspect funnel stats, and ask AI to optimize drop-off points. |
-| **Deliverability** | Monitor email sender reputation, check 7-day ISP provider metrics, and run durable CSV export jobs. |
+| **Journeys** | Visualize automation Journey workflows, inspect funnel stats, and ask AI to optimize drop-off points. |
+| **Deliverability** | Monitor email sender reputation, check 7-day Gmail/Outlook/Yahoo metrics, and run background CSV exports. |
 | **Tasks** | Track campaign launch checklists with priorities, due dates, channels, and status filters. |
-| **Org & Vault** | Store App IDs, REST API Keys, and Organization Keys in the local server vault, test connections, create webhooks, and query security audit logs. |
+| **Org & Vault** | Save App IDs, REST Keys, and Organization Keys locally, test connections, register webhooks, and query security audit logs. |
 
 ---
 
-## Key Capabilities
+## Under the Hood
+
+Built in **TypeScript** and **React 19** on the official **`@onesignal/node-onesignal` v5.23 SDK** and **MCP v2 (`2026-07-28`)** (`@modelcontextprotocol/server` + `@modelcontextprotocol/ext-apps`):
 
 - **MCP v2 (`2026-07-28`) Core**: Stateless per-request `McpServer` factory supporting both `stdio` and guarded Streamable HTTP (`Host`, `Origin`, and optional `Bearer` token validation) with automatic compatibility for `2025-11-25` clients.
 - **Interactive 9-Tab Studio UI**: Overview Command Center, Multi-Channel Composer & Device Preview (with 6 Copywriting Playbooks & Saved Drafts), Messages & Inspector, Audience & Visual Segment Filter Builder, Templates & In-App Messages, Journeys DAG Viewer, Email Deliverability & Durable Exports, Campaign Launch Tasks, and Org & Credential Vault.
