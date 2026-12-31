@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.onesignal-data/
+.review/
+.env
+*.log
+onesignal-mcp-master/
+onesignal-node-api-main/

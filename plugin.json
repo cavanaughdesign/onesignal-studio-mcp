@@ -1,0 +1,6 @@
+{
+  "name": "onesignal",
+  "version": "3.0.0",
+  "description": "OneSignal Studio — MCP v2 Server & Interactive SEP-1865 UI for Push, Email, SMS, In-App Messages, Journeys, Segments, Templates, Deliverability, and Org Audit Logs.",
+  "icon": "assets/logo.svg"
+}

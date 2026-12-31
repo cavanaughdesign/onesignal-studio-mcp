@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "onesignal": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/dist/server/stdio.js",
+        "--data-dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

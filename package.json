@@ -1,0 +1,48 @@
+{
+  "name": "onesignal-studio-mcp",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OneSignal Studio — TypeScript MCP v2 Server (2026-07-28) & SEP-1865 MCP App with Portable Fullscreen UI",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:ui": "vite build",
+    "build:server": "tsc -p tsconfig.json",
+    "build:check-ui": "tsc -p tsconfig.ui.json --noEmit",
+    "build": "npm run build:ui && npm run build:server",
+    "start": "node dist/server/stdio.js",
+    "start:http": "node dist/server/http.js",
+    "dev": "tsx src/server/stdio.ts --no-standalone-ui",
+    "dev:http": "tsx src/server/http.ts",
+    "dev:ui": "vite",
+    "test": "node --test --import tsx test/domain.test.ts test/server.test.ts test/http.test.ts test/stdio.test.ts",
+    "audit:v2": "python \"C:/Users/Admin/.gemini/config/skills/build-mcp-v2-server/scripts/audit_mcp_v2_server.py\" .",
+    "audit:fullscreen": "python \"C:/Users/Admin/.gemini/config/skills/add-mcp-app-fullscreen/scripts/audit_fullscreen_support.py\" . --strict",
+    "verify": "npm run build && npm run build:check-ui && npm test",
+    "install:plugin": "powershell -ExecutionPolicy Bypass -File scripts/install-plugin.ps1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@onesignal/node-onesignal": "^5.23.0",
+    "dotenv": "^16.4.7",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^6.3.0",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}
